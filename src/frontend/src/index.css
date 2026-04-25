@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.875rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.55 0.16 272;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.75 0.12 280;
+    --secondary-foreground: 0.15 0 0;
+    --muted: 0.92 0.01 0;
+    --muted-foreground: 0.45 0 0;
+
+    --accent: 0.75 0.15 280;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.2 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.9 0.02 280;
+    --input: 0.9 0.02 280;
+    --ring: 0.55 0.16 272;
+
+    --chart-1: 0.6 0.18 160;
+    --chart-2: 0.7 0.2 100;
+    --chart-3: 0.65 0.15 140;
+    --chart-4: 0.5 0.18 270;
+    --chart-5: 0.48 0.15 275;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.55 0.16 272;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.92 0.01 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.9 0.02 280;
+    --sidebar-ring: 0.55 0.16 272;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.55 0.16 272) 0%,
+      oklch(0.75 0.15 280) 100%
+    );
+    --gradient-gamification: linear-gradient(
+      135deg,
+      oklch(0.7 0.2 100) 0%,
+      oklch(0.65 0.18 45) 100%
+    );
+    --gradient-success: linear-gradient(
+      135deg,
+      oklch(0.6 0.18 160) 0%,
+      oklch(0.65 0.15 140) 100%
+    );
+  }
+
+  .dark {
+    --background: 0.13 0.01 253;
+    --foreground: 0.92 0.01 253;
+    --card: 0.17 0.01 253;
+    --card-foreground: 0.92 0.01 253;
+    --popover: 0.21 0.01 253;
+    --popover-foreground: 0.92 0.01 253;
+
+    --primary: 0.65 0.18 272;
+    --primary-foreground: 0.13 0.01 253;
+
+    --secondary: 0.21 0.02 280;
+    --secondary-foreground: 0.85 0.02 280;
+    --muted: 0.22 0.01 253;
+    --muted-foreground: 0.58 0.01 253;
+
+    --accent: 0.75 0.15 280;
+    --accent-foreground: 0.13 0.01 253;
+
+    --destructive: 0.6 0.2 25;
+    --destructive-foreground: 0.92 0.01 253;
+
+    --border: 0.22 0.02 280;
+    --input: 0.22 0.02 280;
+    --ring: 0.65 0.18 272;
+
+    --chart-1: 0.65 0.2 160;
+    --chart-2: 0.72 0.22 100;
+    --chart-3: 0.68 0.17 140;
+    --chart-4: 0.6 0.2 270;
+    --chart-5: 0.58 0.18 275;
+
+    --sidebar: 0.17 0.01 253;
+    --sidebar-foreground: 0.92 0.01 253;
+    --sidebar-primary: 0.65 0.18 272;
+    --sidebar-primary-foreground: 0.13 0.01 253;
+    --sidebar-accent: 0.22 0.01 253;
+    --sidebar-accent-foreground: 0.85 0.02 280;
+    --sidebar-border: 0.22 0.02 280;
+    --sidebar-ring: 0.65 0.18 272;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.65 0.18 272) 0%,
+      oklch(0.75 0.15 280) 100%
+    );
+    --gradient-gamification: linear-gradient(
+      135deg,
+      oklch(0.72 0.22 100) 0%,
+      oklch(0.68 0.2 45) 100%
+    );
+    --gradient-success: linear-gradient(
+      135deg,
+      oklch(0.65 0.2 160) 0%,
+      oklch(0.68 0.17 140) 100%
+    );
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-gamification {
+    background: var(--gradient-gamification);
+  }
+
+  .gradient-success {
+    background: var(--gradient-success);
+  }
+}

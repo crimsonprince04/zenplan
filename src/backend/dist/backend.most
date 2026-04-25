@@ -1,0 +1,58 @@
+// Version: 1.0.0
+type GoalId__1036611184 = Nat;
+type Goal__520167328 =
+  {
+    category : Text;
+    deadline : Text;
+    id : GoalId__1036611184;
+    progress : Nat;
+    title : Text
+  };
+type HabitId__651121228 = Nat;
+type Habit__911404419 =
+  {
+    category : Text;
+    completedToday : Bool;
+    id : HabitId__651121228;
+    lastCompletedDate : Timestamp__301639476;
+    streak : Nat;
+    title : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type TaskId__207642484 = Nat;
+type Task__431803600 =
+  {
+    category : Text;
+    completed : Bool;
+    dateCreated : Timestamp__301639476;
+    id : TaskId__207642484;
+    priority : Text;
+    time : Text;
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable gameState : {var level : Nat; var xp : Nat};
+  stable goals :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Goal__520167328]];
+      var elementIndex : Nat__490723111
+    };
+  stable var goalsSeeded : Bool;
+  stable habits :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Habit__911404419]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextHabitId : {var value : Nat};
+  stable nextTaskId : {var value : Nat};
+  stable tasks :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Task__431803600]];
+      var elementIndex : Nat__490723111
+    }
+};

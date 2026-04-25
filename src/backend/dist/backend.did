@@ -1,0 +1,79 @@
+type UpdateTaskArgs = 
+ record {
+   category: text;
+   id: TaskId;
+   priority: text;
+   time: text;
+   title: text;
+ };
+type UpdateHabitArgs = 
+ record {
+   category: text;
+   id: HabitId;
+   title: text;
+ };
+type Timestamp = int;
+type TaskId = nat;
+type Task = 
+ record {
+   category: text;
+   completed: bool;
+   dateCreated: Timestamp;
+   id: TaskId;
+   priority: text;
+   time: text;
+   title: text;
+ };
+type HabitId = nat;
+type Habit = 
+ record {
+   category: text;
+   completedToday: bool;
+   id: HabitId;
+   lastCompletedDate: Timestamp;
+   streak: nat;
+   title: text;
+ };
+type GoalId = nat;
+type Goal = 
+ record {
+   category: text;
+   deadline: text;
+   id: GoalId;
+   progress: nat;
+   title: text;
+ };
+type GameState = 
+ record {
+   level: nat;
+   xp: nat;
+ };
+type CreateTaskArgs = 
+ record {
+   category: text;
+   priority: text;
+   time: text;
+   title: text;
+ };
+type CreateHabitArgs = 
+ record {
+   category: text;
+   title: text;
+ };
+service : {
+  addXP: (amount: nat) -> (GameState);
+  createHabit: (args: CreateHabitArgs) -> (Habit);
+  createTask: (args: CreateTaskArgs) -> (Task);
+  deleteHabit: (id: HabitId) -> (bool);
+  deleteTask: (id: TaskId) -> (bool);
+  getGameState: () -> (GameState) query;
+  getGoals: () -> (vec Goal) query;
+  getHabits: () -> (vec Habit) query;
+  getLevel: () -> (nat) query;
+  getTasks: () -> (vec Task) query;
+  toggleHabitComplete: (id: HabitId) -> (bool);
+  toggleTaskComplete: (id: TaskId) -> (bool);
+  updateGoalProgress: (id: GoalId, progress: nat) -> (bool);
+  updateHabit: (args: UpdateHabitArgs) -> (bool);
+  updateTask: (args: UpdateTaskArgs) -> (bool);
+}

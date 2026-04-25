@@ -1,0 +1,27 @@
+{
+  "overview": "ZenPlan is a full-stack productivity and personal growth app with task management, habit tracking, goal setting, gamification (XP/leveling), a Pomodoro focus timer, and an insights dashboard. All data persists across sessions via a Motoko backend.",
+  "features": [
+    "Task management with daily planner and priority badges",
+    "Habit tracking with streaks and daily consistency stats",
+    "Goal cards with progress bars and deadlines",
+    "Gamification system: XP points, levels, and toast notifications",
+    "25-minute Pomodoro focus mode with circular timer",
+    "Insights dashboard with weekly activity bar chart",
+    "Create new tasks and habits via Add modal",
+    "Dark/light theme toggle",
+    "Mobile-first glassmorphism UI with ambient gradients"
+  ],
+  "category": "productivity",
+  "tags": [
+    "productivity",
+    "tasks",
+    "habits",
+    "goals",
+    "gamification",
+    "pomodoro",
+    "focus",
+    "tracker",
+    "mobile"
+  ],
+  "last_updated": "2026-04-25T02:54:11.914Z"
+}
